@@ -1,0 +1,30 @@
+flowchart LR
+    A[输入图像] --> B[轻量化骨干网络<br>（深度可分离卷积）]
+    B --> C[检测头<br>（轻量级Head）]
+    C --> D[输出结果]
+
+    subgraph 模型压缩
+        E[通道剪枝<br>剔除冗余卷积核]
+    end
+
+    subgraph 架构优化
+        F[深度可分离卷积<br>替代标准卷积]
+        G[轻量级骨干网络<br>保持特征表达能力]
+    end
+
+    subgraph 推理加速
+        H[INT8量化<br>FP32→INT8]
+        I[NPU硬件加速<br>嵌入式边缘计算]
+    end
+
+    E -.-> B
+    F -.-> B
+    G -.-> B
+    H -.-> C
+    I -.-> C
+
+    style A fill:#e1f5fe
+    style D fill:#c8e6c9
+    style 模型压缩 fill:#fff3e0
+    style 架构优化 fill:#e8eaf6
+    style 推理加速 fill:#fce4ec
