@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # drone-ui
 
 This template should help get you started developing with Vue 3 in Vite.
@@ -36,3 +37,7 @@ npm run dev
 ```sh
 npm run build
 ```
+=======
+# drone-detect
+My drone-detect project, include frontend and backend
+>>>>>>> 1d11cf74787a51220f3b214c4de4a61c42ddfe60
